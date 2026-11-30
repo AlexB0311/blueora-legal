@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BlueOra — Réinitialisation du mot de passe</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; connect-src https://erzdlomqomjfuxzclxdu.supabase.co; form-action 'self'; base-uri 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<title>BlueOra : Réinitialisation du mot de passe</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -13,14 +15,13 @@
     color: #ffffff; text-align: center; padding: 20px;
   }
   .card {
-    background: rgba(7, 27, 45, 0.85);
+    background: rgba(7, 27, 45, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 24px;
     padding: 32px 28px;
     max-width: 440px;
     width: 100%;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(12px);
   }
   .mark { font-size: 42px; margin-bottom: 8px; color: #36a2ff; }
   h1 { font-size: 24px; font-weight: 800; margin: 10px 0 8px; color: #ffffff; letter-spacing: -0.3px; }
@@ -30,7 +31,7 @@
   input[type="password"] {
     width: 100%; padding: 14px 16px; border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(3, 26, 46, 0.8);
+    background: rgba(3, 26, 46, 0.85);
     color: #ffffff; font-size: 16px; outline: none; transition: border-color 0.2s;
   }
   input[type="password"]:focus { border-color: #36a2ff; }
@@ -59,35 +60,33 @@
     animation: spin 0.8s linear infinite; margin: 24px auto;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .lang-switch { margin-top: 24px; font-size: 13px; color: #7890a8; }
+  .lang-switch { margin-top: 24px; font-size: 13px; color: #9fb8cf; }
   .lang-switch a { color: #83e7f7; text-decoration: none; }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.80.0/dist/umd/supabase.js" integrity="sha384-i0m00Vn1ERlKXxNWSa87g6OUB7eLxpmsQoNF68IHuQVtfJTebIca7XhFsYt9h/gN" crossorigin="anonymous"></script>
 </head>
 <body>
 
 <div class="card">
   <div class="mark">◉</div>
 
-  <!-- ÉTAT 1 : Chargement et vérification du lien -->
   <div id="stateLoading" class="state-block active">
-    <h1>Vérification du lien...</h1>
+    <h1 id="tLoadingTitle">Vérification du lien...</h1>
     <div class="spinner"></div>
-    <p class="desc">Connexion sécurisée à BlueOra en cours.</p>
+    <p id="tLoadingDesc" class="desc">Connexion sécurisée à BlueOra en cours.</p>
   </div>
 
-  <!-- ÉTAT 2 : Formulaire de nouveau mot de passe -->
   <div id="stateForm" class="state-block">
-    <h1>Nouveau mot de passe</h1>
-    <p class="desc">Choisis un mot de passe d'au moins 8 caractères pour ton compte BlueOra.</p>
+    <h1 id="tFormTitle">Nouveau mot de passe</h1>
+    <p id="tFormDesc" class="desc">Choisis un mot de passe d'au moins 8 caractères contenant au moins une lettre et un chiffre.</p>
     <div id="formError" class="alert-error" style="display:none;"></div>
     <form id="pwdForm" onsubmit="return submitNewPassword(event)">
       <div class="field">
-        <label for="pwd1">Nouveau mot de passe</label>
+        <label id="tLabel1" for="pwd1">Nouveau mot de passe</label>
         <input type="password" id="pwd1" required minlength="8" autocomplete="new-password" placeholder="8 caractères minimum" />
       </div>
       <div class="field">
-        <label for="pwd2">Confirmer le mot de passe</label>
+        <label id="tLabel2" for="pwd2">Confirmer le mot de passe</label>
         <input type="password" id="pwd2" required minlength="8" autocomplete="new-password" placeholder="Retape ton mot de passe" />
       </div>
       <button type="submit" id="btnSubmit" class="btn">Enregistrer mon mot de passe</button>
@@ -97,20 +96,16 @@
     </div>
   </div>
 
-  <!-- ÉTAT 3 : Succès -->
   <div id="stateSuccess" class="state-block">
-    <div style="font-size: 44px; margin-bottom: 12px;">✅</div>
-    <h1>Mot de passe mis à jour !</h1>
-    <p class="desc">Ton nouveau mot de passe est enregistré. Tu peux maintenant te connecter dans BlueOra sur ton téléphone.</p>
+    <h1 id="tSuccessTitle">Mot de passe mis à jour !</h1>
+    <p id="tSuccessDesc" class="desc">Ton nouveau mot de passe est enregistré et tes anciennes sessions ont été fermées. Tu peux maintenant te connecter dans BlueOra sur ton téléphone.</p>
     <a id="btnOpenAppSuccess" class="btn" style="display:inline-block; text-decoration:none;" href="blueora://auth/callback">Ouvrir BlueOra</a>
   </div>
 
-  <!-- ÉTAT 4 : Erreur / Jeton expiré -->
   <div id="stateError" class="state-block">
-    <div style="font-size: 44px; margin-bottom: 12px;">⚠️</div>
     <h1 id="errorTitle">Lien expiré ou invalide</h1>
     <p id="errorMsg" class="desc">Ce lien de réinitialisation a déjà été utilisé ou a expiré. Retourne dans l'application BlueOra et demande un nouveau lien via « Mot de passe oublié ? ».</p>
-    <a class="btn" style="display:inline-block; text-decoration:none;" href="blueora://auth/callback">Retourner à BlueOra</a>
+    <a id="btnBackApp" class="btn" style="display:inline-block; text-decoration:none;" href="blueora://auth/callback">Retourner à BlueOra</a>
   </div>
 
   <div class="lang-switch">
@@ -119,9 +114,116 @@
 </div>
 
 <script>
+  var COPY = {
+    fr: {
+      loadingTitle: "Vérification du lien...",
+      loadingDesc: "Connexion sécurisée à BlueOra en cours.",
+      formTitle: "Nouveau mot de passe",
+      formDesc: "Choisis un mot de passe d'au moins 8 caractères contenant au moins une lettre et un chiffre.",
+      label1: "Nouveau mot de passe",
+      label2: "Confirmer le mot de passe",
+      ph1: "8 caractères minimum",
+      ph2: "Retape ton mot de passe",
+      submit: "Enregistrer mon mot de passe",
+      saving: "Enregistrement en cours...",
+      openDirect: "Ouvrir directement dans l'application",
+      successTitle: "Mot de passe mis à jour !",
+      successDesc: "Ton nouveau mot de passe est enregistré et tes anciennes sessions ont été fermées. Tu peux maintenant te connecter dans BlueOra sur ton téléphone.",
+      openApp: "Ouvrir BlueOra",
+      errTitle: "Lien expiré ou invalide",
+      errDefault: "Ce lien de réinitialisation a déjà été utilisé ou a expiré. Retourne dans l'application BlueOra et demande un nouveau lien.",
+      errPhone: "Ouvre cet e-mail directement sur le téléphone depuis lequel tu as demandé la réinitialisation, ou redemande un nouveau lien dans BlueOra.",
+      errNoSession: "Aucune session de récupération trouvée. Ouvre l'application BlueOra pour demander un nouveau lien.",
+      errPolicy: "Le mot de passe doit comporter au moins 8 caractères, avec au moins une lettre et un chiffre.",
+      errMismatch: "Les deux mots de passe ne correspondent pas.",
+      errGeneric: "Impossible de mettre à jour le mot de passe. Redemande un nouveau lien dans BlueOra.",
+      backApp: "Retourner à BlueOra"
+    },
+    en: {
+      loadingTitle: "Verifying link...",
+      loadingDesc: "Connecting securely to BlueOra.",
+      formTitle: "New password",
+      formDesc: "Choose a password of at least 8 characters with at least one letter and one digit.",
+      label1: "New password",
+      label2: "Confirm password",
+      ph1: "At least 8 characters",
+      ph2: "Re-enter your password",
+      submit: "Save my password",
+      saving: "Saving...",
+      openDirect: "Open directly in the app",
+      successTitle: "Password updated!",
+      successDesc: "Your new password is saved and previous sessions were signed out. You can now sign in on BlueOra.",
+      openApp: "Open BlueOra",
+      errTitle: "Link expired or invalid",
+      errDefault: "This reset link has already been used or has expired. Return to BlueOra and request a new link.",
+      errPhone: "Open this email on the phone where you requested the reset, or request a new link inside BlueOra.",
+      errNoSession: "No recovery session found. Open BlueOra to request a new link.",
+      errPolicy: "Password must be at least 8 characters and include at least one letter and one digit.",
+      errMismatch: "The two passwords do not match.",
+      errGeneric: "Could not update your password. Request a new link inside BlueOra.",
+      backApp: "Return to BlueOra"
+    },
+    es: {
+      loadingTitle: "Verificando enlace...",
+      loadingDesc: "Conexión segura con BlueOra en curso.",
+      formTitle: "Nueva contraseña",
+      formDesc: "Elige una contraseña de al menos 8 caracteres con al menos una letra y un número.",
+      label1: "Nueva contraseña",
+      label2: "Confirmar contraseña",
+      ph1: "8 caracteres mínimo",
+      ph2: "Repite tu contraseña",
+      submit: "Guardar mi contraseña",
+      saving: "Guardando...",
+      openDirect: "Abrir directamente en la aplicación",
+      successTitle: "¡Contraseña actualizada!",
+      successDesc: "Tu nueva contraseña está guardada y se han cerrado las sesiones anteriores. Ya puedes iniciar sesión en BlueOra.",
+      openApp: "Abrir BlueOra",
+      errTitle: "Enlace caducado o no válido",
+      errDefault: "Este enlace ya se ha utilizado o ha caducado. Vuelve a BlueOra y solicita un nuevo enlace.",
+      errPhone: "Abre este correo desde el teléfono donde solicitaste el restablecimiento, o pide un nuevo enlace en BlueOra.",
+      errNoSession: "No se encontró sesión de recuperación. Abre BlueOra para solicitar un nuevo enlace.",
+      errPolicy: "La contraseña debe tener al menos 8 caracteres e incluir una letra y un número.",
+      errMismatch: "Las dos contraseñas no coinciden.",
+      errGeneric: "No se pudo actualizar la contraseña. Solicita un nuevo enlace en BlueOra.",
+      backApp: "Volver a BlueOra"
+    }
+  };
+
+  var rawLang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+  var lang = COPY[rawLang] ? rawLang : 'fr';
+  var T = COPY[lang];
+
+  function applyCopy() {
+    document.documentElement.lang = lang;
+    document.getElementById('tLoadingTitle').textContent = T.loadingTitle;
+    document.getElementById('tLoadingDesc').textContent = T.loadingDesc;
+    document.getElementById('tFormTitle').textContent = T.formTitle;
+    document.getElementById('tFormDesc').textContent = T.formDesc;
+    document.getElementById('tLabel1').textContent = T.label1;
+    document.getElementById('tLabel2').textContent = T.label2;
+    document.getElementById('pwd1').placeholder = T.ph1;
+    document.getElementById('pwd2').placeholder = T.ph2;
+    document.getElementById('btnSubmit').textContent = T.submit;
+    document.getElementById('btnOpenAppDirect').textContent = T.openDirect;
+    document.getElementById('tSuccessTitle').textContent = T.successTitle;
+    document.getElementById('tSuccessDesc').textContent = T.successDesc;
+    document.getElementById('btnOpenAppSuccess').textContent = T.openApp;
+    document.getElementById('errorTitle').textContent = T.errTitle;
+    document.getElementById('errorMsg').textContent = T.errDefault;
+    document.getElementById('btnBackApp').textContent = T.backApp;
+  }
+
   var SUPABASE_URL = 'https://erzdlomqomjfuxzclxdu.supabase.co';
   var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVyemRsb21xb21qZnV4emNseGR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5ODk3NzMsImV4cCI6MjA5ODU2NTc3M30.t3NJjOkYQ5x6bWSRZvKZxQ83s5oTZ0KDkgO_UKwj71k';
-  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+  });
+
+  function clearUrlSecrets() {
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }
 
   function setState(stateId) {
     document.querySelectorAll('.state-block').forEach(function(el) { el.classList.remove('active'); });
@@ -131,21 +233,27 @@
 
   function showError(msg) {
     setState('stateError');
-    if (msg) document.getElementById('errorMsg').textContent = msg;
+    document.getElementById('errorMsg').textContent = msg || T.errDefault;
   }
 
   async function checkRecoverySession() {
+    applyCopy();
     var searchParams = new URLSearchParams(window.location.search);
     var hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
 
     var error = searchParams.get('error') || hashParams.get('error');
-    var errorDesc = searchParams.get('error_description') || hashParams.get('error_description');
+    var code = searchParams.get('code');
+    var accessToken = hashParams.get('access_token');
+    var refreshToken = hashParams.get('refresh_token');
+
+    // Effacer immediatement les jetons/codes de la barre d'adresse et de l'historique.
+    clearUrlSecrets();
+
     if (error) {
-      showError(errorDesc || "Le lien de réinitialisation est invalide ou a expiré.");
+      showError(T.errDefault);
       return;
     }
 
-    var code = searchParams.get('code');
     if (code) {
       var appTarget = 'blueora://auth/callback?code=' + encodeURIComponent(code);
       document.getElementById('btnOpenAppDirect').href = appTarget;
@@ -155,44 +263,33 @@
       try {
         var res = await sb.auth.exchangeCodeForSession(code);
         if (res.error) {
-          showError("Ouvre cet e-mail directement sur le téléphone depuis lequel tu as demandé la réinitialisation, ou redemande un nouveau lien dans BlueOra.");
+          showError(T.errPhone);
           return;
         }
         setState('stateForm');
         return;
       } catch (e) {
-        showError("Ouvre cet e-mail directement sur ton téléphone, ou redemande un nouveau lien dans BlueOra.");
+        showError(T.errPhone);
         return;
       }
     }
 
-    // Flux HTTPS implicite (#access_token=...&type=recovery) : fonctionne sur tout appareil (PC, Mac, mobile)
-    var accessToken = hashParams.get('access_token');
-    var refreshToken = hashParams.get('refresh_token');
     if (accessToken && refreshToken) {
       try {
         var setRes = await sb.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', window.location.pathname);
-        }
         if (setRes.error) {
-          showError(setRes.error.message);
+          showError(T.errDefault);
           return;
         }
         setState('stateForm');
         return;
       } catch (e2) {
-        showError(e2.message);
+        showError(T.errDefault);
         return;
       }
     }
 
-    var sessionRes = await sb.auth.getSession();
-    if (sessionRes.data && sessionRes.data.session) {
-      setState('stateForm');
-    } else {
-      showError("Aucune session de récupération trouvée. Ouvre l'application BlueOra pour demander un nouveau lien.");
-    }
+    showError(T.errNoSession);
   }
 
   async function submitNewPassword(e) {
@@ -202,37 +299,37 @@
     var errBox = document.getElementById('formError');
     errBox.style.display = 'none';
 
-    if (p1.length < 8) {
-      errBox.textContent = "Le mot de passe doit comporter au moins 8 caractères.";
+    if (p1.length < 8 || !/[A-Za-z]/.test(p1) || !/\d/.test(p1)) {
+      errBox.textContent = T.errPolicy;
       errBox.style.display = 'block';
       return false;
     }
     if (p1 !== p2) {
-      errBox.textContent = "Les deux mots de passe ne correspondent pas.";
+      errBox.textContent = T.errMismatch;
       errBox.style.display = 'block';
       return false;
     }
 
     var btn = document.getElementById('btnSubmit');
     btn.disabled = true;
-    btn.textContent = "Enregistrement en cours...";
+    btn.textContent = T.saving;
 
     try {
       var updateRes = await sb.auth.updateUser({ password: p1 });
       if (updateRes.error) {
-        errBox.textContent = updateRes.error.message;
+        errBox.textContent = T.errGeneric;
         errBox.style.display = 'block';
         btn.disabled = false;
-        btn.textContent = "Enregistrer mon mot de passe";
+        btn.textContent = T.submit;
         return false;
       }
-      await sb.auth.signOut({ scope: 'local' }).catch(function() {});
+      await sb.auth.signOut({ scope: 'global' }).catch(function() {});
       setState('stateSuccess');
     } catch (err) {
-      errBox.textContent = err.message || "Une erreur est survenue.";
+      errBox.textContent = T.errGeneric;
       errBox.style.display = 'block';
       btn.disabled = false;
-      btn.textContent = "Enregistrer mon mot de passe";
+      btn.textContent = T.submit;
     }
     return false;
   }

@@ -11,18 +11,19 @@
 </style>
 </head>
 <body>
-<p><a href="./" hreflang="fr">Version française</a></p>
+<p><a href="confidentialite.html" hreflang="fr">Version française</a> · <a href="es.html" hreflang="es">Versión en español</a></p>
 <h1>BlueOra Privacy Policy</h1>
-<p>Last updated: 1 November 2026.</p>
+<p>Last updated: 29 November 2026.</p>
 <p>BlueOra is a dive logbook and destination guide published by <strong>Creao Tech</strong> (9 avenue du Maréchal Juin, 78420 Carrières-sur-Seine, France), the data controller. Contact: <strong><a href="mailto:contact@blue-ora.com">contact@blue-ora.com</a></strong>.</p>
 
 <h2>Data we process</h2>
 <ul>
-  <li><strong>Account</strong>: email address, username, display name, profile photo, level and certifications you add.</li>
-  <li><strong>Dives</strong>: date, location, depth, duration, dive profile, notes, photos and files you import (FIT, UDDF, CSV, JSON) or read over Bluetooth from your dive computer.</li>
+  <li><strong>Account</strong>: email address, username, display name, profile photo, level, certifications and optional date of birth (only requested once the Pro Travel birthday discount opens; not requested today).</li>
+  <li><strong>Dives</strong>: date, location, depth, duration, dive profile, notes, photos, videos and files you import (FIT, UDDF, CSV, JSON) or read over Bluetooth from your dive computer.</li>
   <li><strong>Location</strong>: only when you ask for it (to geotag a dive, find clubs or dive sites). It is never published without your consent.</li>
-  <li><strong>Community content</strong>: posts, comments, dive centre reviews, groups and reports.</li>
-  <li><strong>Notifications</strong>: push notifications are disabled in version 1.3.1; this version does not register new push tokens.</li>
+  <li><strong>Community content</strong>: posts, comments, dive centre reviews, groups, reports, community terms acceptance (version and date) and blocked users.</li>
+  <li><strong>Dive sign-off</strong>: if you have a dive signed, the instructor's name, rating, club and signature drawing are stored in your logbook, visible to you only and deleted with the dive or your account.</li>
+  <li><strong>Notifications</strong>: push notifications are disabled in the current version of the app; this version does not register new push tokens.</li>
 </ul>
 <p>BlueOra shows no ads, uses no advertising trackers and never sells data.</p>
 
@@ -32,27 +33,26 @@
 <h2>Service providers</h2>
 <ul>
   <li><strong>Supabase</strong>: database, authentication and file hosting.</li>
-  <li><strong>Sentry</strong> (Functional Software, Inc., hosted in the European Union, Germany): application error and crash reporting (technical stack traces, device model, Android version and account ID if applicable, excluding any personal dive or profile data).</li>
-  <li><strong>Expo / Firebase Cloud Messaging</strong>: providers planned for future notifications; no push delivery in version 1.3.1.</li>
-  <li><strong>Open-Meteo, OpenStreetMap</strong>: marine weather and maps; destination coordinates for weather; nearby searches also use your requested position as described below are sent to them.</li>
-  <li><strong>Booking.com</strong>: hotel links open its website; no account data is shared with it.</li>
+  <li><strong>Sentry</strong> (Functional Software, Inc., hosted in the European Union, Germany): application error and crash reporting (technical stack traces, device model, Android or iOS version and internal account ID if applicable, excluding any personal dive or profile data).</li>
+  <li><strong>Expo / Firebase Cloud Messaging</strong>: providers planned for future notifications; no push delivery in the current version of the app.</li>
+  <li><strong>Open-Meteo, OpenStreetMap</strong>: marine weather, maps and nearby search. Open-Meteo receives destination coordinates. When you request nearby spots, Overpass (overpass-api.de) receives your current position rounded to three decimals (roughly one hundred metres), which remains precise location for Google Play purposes. Map tile servers receive the area viewed and the network information needed to serve requests.</li>
 </ul>
 <p>All traffic is encrypted in transit (HTTPS).</p>
-<p><strong>Where your data is stored</strong>: the database, accounts and files are hosted by Supabase in the European Union (Ireland). Some technical providers (Expo, Google Firebase, Supabase support) may access data from the United States; these transfers rely on the European Commission's standard contractual clauses or the EU-US Data Privacy Framework.</p>
+<p><strong>Where your data is stored</strong>: the database, accounts and files are hosted by Supabase in the European Union (Ireland), and Sentry error logs in Germany (EU). Some technical providers (Sentry support, Expo, Google Firebase, Supabase support) may access data from the United States; these transfers rely on the European Commission's standard contractual clauses or the EU-US Data Privacy Framework.</p>
 <p><strong>Dive safety</strong>: BlueOra is a logbook and a guide. It does not replace your dive computer, your training or your dive centre's instructions; do not use it to plan a dive or decide on its safety. Information about dive centres, hotels, prices and weather is indicative.</p>
 
 <h2>Retention</h2>
-<p>Your data is kept as long as your account exists. Offline data stays on your phone until you uninstall the app.</p>
+<p>Your data is kept as long as your account exists. Offline copies of your logbook are scoped per account and can be cleared in Settings; they are removed on sign-out (except pending offline dives queued for sync for that account, which are erased upon account deletion) or uninstall. Blocking and community acceptance records are deleted with the account.</p>
 
 <h2 id="deletion">Delete your account and data</h2>
-<p><a href="delete-account.html">View dedicated Account & Data Deletion page</a></p>
-<p><strong>In the app</strong>: Profile → Settings → “Delete my account”. Deletion is immediate and permanent: account, profile, synced dives, posts and files.</p>
-<p><strong>Without the app</strong>: email <strong><a href="mailto:contact@blue-ora.com">contact@blue-ora.com</a></strong> from your account address with the subject “BlueOra account deletion”. We delete the account and all associated data within 30 days at most. A technical log of the deletion (identifier and date) is kept for one year for security reasons.</p>
+<p><a href="delete-account.html">View dedicated Account &amp; Data Deletion page</a></p>
+<p><strong>In the app</strong>: Profile → Settings → bottom of the screen (below Sign Out) → “Delete my account”. Deletion is immediate and permanent: account, profile, synced dives, local queue, posts and files.</p>
+<p><strong>Without the app</strong>: email <strong><a href="mailto:contact@blue-ora.com">contact@blue-ora.com</a></strong> from your account address with the subject “BlueOra account deletion”. We delete the account and all associated data within 30 days at most. A pseudonymised technical audit log of the deletion (internal identifier and date, with no email or dive content) is kept for 12 months for security reasons and then purged automatically.</p>
 
 <h2>Your rights</h2>
 <p>You can access, correct, export your data, object to its processing or request its erasure by writing to <strong><a href="mailto:contact@blue-ora.com">contact@blue-ora.com</a></strong>. You can also lodge a complaint with the French data protection authority (CNIL, cnil.fr) or your local authority.</p>
 
 <h2>Minors</h2>
-<p>BlueOra is intended for people aged 16 and over.</p>
-<h2>Additional data disclosures — 1 November 2026</h2><p>Your optional date of birth is used for the birthday discount. Community uploads can include photos and videos. We store the version and date of your accepted community terms and the users you block to operate safety features.</p><p>Open-Meteo receives destination coordinates. When you request nearby spots, Overpass (overpass-api.de) receives your current position rounded to three decimals, roughly one hundred metres; this is still precise location for Google Play purposes. Map tile servers receive the area viewed and the network information needed to serve requests. Data is not sold or used for advertising.</p><p>Offline copies belong to each account and can be cleared in Settings; they are removed on sign-out or uninstall. Blocking and community acceptance records are deleted with the account. See the <a href="communaute.html#en">community terms</a>.</p></body>
+<p>BlueOra is intended for people aged 16 and over. See the <a href="communaute.html#en">community terms</a>.</p>
+</body>
 </html>
