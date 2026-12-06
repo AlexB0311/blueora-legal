@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlueOra : compte confirmé</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: linear-gradient(135deg, #071b2d, #0d47a1); color: #fff; text-align: center; padding: 16px; box-sizing: border-box; }
-  .card { max-width: 420px; } h1 { font-size: 28px; margin: 12px 0; } p { line-height: 1.6; color: #d6e6f5; }
-  a.btn { display: inline-block; margin-top: 16px; padding: 14px 28px; border-radius: 999px; background: #83e7f7; color: #071b2d; font-weight: 700; text-decoration: none; }
-  .en { margin-top: 28px; font-size: 14px; color: #9fb8cf; }
-</style>
+<link rel="stylesheet" href="assets/creao.css">
+<link rel="icon" href="assets/icone.png">
+<meta name="theme-color" content="#0a0c12">
+<style>:root{--app:#5ec8f0}</style>
 </head>
-<body>
+<body class="action">
+<header class="haut"><a class="marque" href="index.html"><img src="assets/icone.png" alt="" width="40" height="40"><span><b>BlueOra</b><small>Carnet de plongée</small></span></a><a class="studio" href="https://creao-tech.com/studio/">Créao Studio</a></header>
+<main class="doc">
 <div class="card">
   <div style="font-size:40px">◉</div>
   <h1 id="title">Adresse confirmée</h1>
@@ -32,5 +32,7 @@
   document.getElementById('open').href = target;
   if (!params.get('error') && /Android|iPhone|iPad/i.test(navigator.userAgent)) location.href = target;
 </script>
+</main>
+<footer class="pied"><span>Pages légales de BlueOra, une app Créao Studio</span><nav><a href="https://creao-tech.com/studio/">creao-tech.com/studio</a></nav></footer>
 </body>
 </html>
